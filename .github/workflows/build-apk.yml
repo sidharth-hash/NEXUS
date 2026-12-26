@@ -3,6 +3,10 @@ name: Build NEXUS Companion APK
 
 'on':
   workflow_dispatch:
+  push:
+    paths:
+      - 'nexus-ui/**'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
