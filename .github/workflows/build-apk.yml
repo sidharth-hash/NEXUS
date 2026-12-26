@@ -3,6 +3,12 @@ name: Build NEXUS Companion APK
 
 'on':
   workflow_dispatch:
+    inputs:
+      apply_visual_refresh:
+        description: 'Apply NEXUS 2.0 visual redesign'
+        required: true
+        type: boolean
+        default: false
   push:
     paths:
       - 'nexus-ui/**'
@@ -44,6 +50,7 @@ jobs:
           GRADLE
 
       - name: Apply NEXUS 2.0 visual refresh
+        if: ${{ inputs.apply_visual_refresh == true }}
         run: python3 nexus-ui/apply_theme.py app/src/main/assets/index.html
 
       - name: Set up Java
