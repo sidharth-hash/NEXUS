@@ -25,6 +25,24 @@ jobs:
           test -n "$ZIP_FILE"
           unzip -o "$ZIP_FILE" -d .
 
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          cat >> app/build.gradle <<'GRADLE'
+
+          // Keep Java and Kotlin bytecode targets aligned for JDK 17.
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          GRADLE
+
       - name: Apply NEXUS 2.0 visual refresh
         run: python3 nexus-ui/apply_theme.py app/src/main/assets/index.html
 
