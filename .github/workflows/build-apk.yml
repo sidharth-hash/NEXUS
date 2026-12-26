@@ -21,6 +21,9 @@ jobs:
           test -n "$ZIP_FILE"
           unzip -o "$ZIP_FILE" -d .
 
+      - name: Apply NEXUS 2.0 visual refresh
+        run: python3 nexus-ui/apply_theme.py app/src/main/assets/index.html
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
